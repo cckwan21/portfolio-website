@@ -44,7 +44,7 @@
   }
 
   .nav-logo {
-    font-size: 24px;
+    font-size: 15px;
     font-weight: 300;
     text-transform: none;
     color: #000000;
@@ -81,20 +81,20 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 300;
     color: #000000;
     opacity: 1;
-    padding: 0 20px;
+    padding: 0 14px;
     border-radius: 32px;
     transition: background .3s cubic-bezier(.16,1,.3,1), color .3s cubic-bezier(.16,1,.3,1), opacity .2s, padding .3s cubic-bezier(.16,1,.3,1);
   }
   .nav-links a::after { display: none; }
-  .nav-links a:hover:not(.active) { opacity: .55; padding: 16px 20px; }
+  .nav-links a:hover:not(.active) { opacity: .55; padding: 10px 14px; }
   .nav-links a.active {
     background: #000000;
     color: #ffffff;
-    padding: 16px 20px;
+    padding: 10px 14px;
   }
 
   nav.scrolled .nav-logo,
@@ -125,7 +125,7 @@
     font-size: clamp(20px, 2vw, 24px);
     font-weight: 300;
     color: #000000;
-    margin-bottom: 20px;
+    margin-bottom: 8px;
     opacity: 0;
     animation: fadeUp 1s .1s forwards;
   }
@@ -134,7 +134,7 @@
     max-width: 640px;
     font-family: 'Lausanne', Helvetica, sans-serif;
     font-weight: 300;
-    font-size: 20px;
+    font-size: 15px;
     line-height: 1.4;
     color: rgba(0, 0, 0, 0.6);
     margin-bottom: 72px;
@@ -196,8 +196,8 @@
     display: block;
     transition: transform .6s cubic-bezier(.16,1,.3,1);
   }
-  .cue-stage:not(.is-deck) .cue-item:hover .cue-thumb img,
-  .cue-stage:not(.is-deck) .cue-item:hover .cue-thumb video {
+  .cue-stage:not(.is-deck) .cue-item:hover a.cue-thumb img,
+  .cue-stage:not(.is-deck) .cue-item:hover a.cue-thumb video {
     transform: scale(1.03);
   }
 
@@ -213,8 +213,8 @@
   }
 
   .cue-stage:not(.is-deck) .cue-title {
-    font-family: 'Ghost', sans-serif;
-    font-size: 16px;
+    font-family: 'Lausanne', Helvetica, sans-serif;
+    font-size: 20px;
     font-weight: 300;
     line-height: 1.2;
     letter-spacing: -0.01em;
@@ -222,15 +222,14 @@
 
   .cue-stage:not(.is-deck) .cue-desc {
     order: 3;
-    margin-top: 4px;
+    margin-top: 6px;
   }
   .cue-stage:not(.is-deck) .cue-desc p {
     font-family: 'Lausanne', Helvetica, sans-serif;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    color: #000000;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.4;
+    color: rgba(0, 0, 0, 0.6);
   }
   .cue-stage:not(.is-deck) .cue-tags,
   .cue-stage:not(.is-deck) .cue-visit {
@@ -428,11 +427,11 @@
 
   @media (max-width: 600px) {
     .container { padding: 0 var(--pad); }
-    .nav-logo { font-size: 18px; }
+    .nav-logo { font-size: 15px; }
     .nav-links { gap: 20px; }
     .nav-links a { font-size: 16px; }
     .playground { padding: 90px 0 80px; }
-    .playground-intro { font-size: 17px; margin-bottom: 40px; }
+    .playground-intro { font-size: 15px; margin-bottom: 40px; }
   }
 
   /* ── FOOTER — minimal, matching case study pages / homepage ── */
@@ -481,7 +480,7 @@
 <section class="playground" id="playground">
   <div class="container">
     <h1 class="playground-heading">Play</h1>
-    <p class="playground-intro">Small things I design and build with AI, outside of work.</p>
+    <p class="playground-intro">Things I build when an idea won’t leave me alone</p>
     <ul class="cue-stage">
       <li class="cue-item is-active">
         <a href="https://cat-a-day.vercel.app/" target="_blank" rel="noopener" class="cue-card" style="--card-bg: #F39208; --tilt: 0deg;" aria-label="A Cat a Day, opens the live site in a new tab" data-goatcounter-click="side-cat-a-day" data-goatcounter-title="Cat a Day click">
@@ -498,17 +497,16 @@
         </div>
       </li>
       <li class="cue-item">
-        <a href="https://recipe-saver-wine.vercel.app/" target="_blank" rel="noopener" class="cue-card" style="--card-bg: #F9D55E; --tilt: -2.5deg;" aria-label="Recipe Saver, opens the live site in a new tab" data-goatcounter-click="side-recipe-saver" data-goatcounter-title="Recipe Saver click">
+        <div class="cue-card" style="--card-bg: #F9D55E; --tilt: -2.5deg;">
           <h2 class="cue-title">Recipe Saver</h2>
-        </a>
-        <a href="https://recipe-saver-wine.vercel.app/" target="_blank" rel="noopener" class="cue-thumb" style="--focus: 50% 0%;" tabindex="-1" aria-hidden="true" data-goatcounter-click="side-recipe-saver-thumb" data-goatcounter-title="Recipe Saver thumbnail click"><img loading="lazy" decoding="async" src="images/recipe-saver.png" alt="Recipe Saver: the Recipes sign-in screen" /></a>
+        </div>
+        <div class="cue-thumb"><video src="images/recipe-saver.mp4" poster="images/recipe-saver-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Recipe Saver on a phone: an Instagram recipe reel is shared to Save To Recipe, then appears in the app with its ingredients and steps"></video></div>
         <div class="cue-desc">
-          <p>Your saved recipes, without the life story.</p>
+          <p>A web app that turns recipes I save from Instagram, Pinterest and YouTube into proper ingredient lists and steps.</p>
           <div class="cue-tags">
             <span class="cue-tag">2026</span>
             <span class="cue-tag">In progress</span>
           </div>
-          <a href="https://recipe-saver-wine.vercel.app/" target="_blank" rel="noopener" class="cue-visit" data-goatcounter-click="side-recipe-saver-visit" data-goatcounter-title="Recipe Saver visit click">Visit site <span>↗</span></a>
         </div>
       </li>
     </ul>
@@ -592,7 +590,7 @@
     el.addEventListener('mouseleave', () => cursor.classList.remove('expanded'));
   });
 
-  document.querySelectorAll('.cue-thumb').forEach(el => {
+  document.querySelectorAll('a.cue-thumb').forEach(el => {
     el.addEventListener('mouseenter', () => cursor.classList.add('view'));
     el.addEventListener('mouseleave', () => cursor.classList.remove('view'));
   });

@@ -195,7 +195,7 @@ a, button, input, select, textarea, label, [role="button"] {
 /* ── "VIEW" CURSOR over project thumbnails (homepage Work + Play) ──
    The dot cursor stretches into a slim black pill labelled View.
    Pages add .view to #cursor while the pointer is over a thumbnail. */
-.cue-thumb,
+a.cue-thumb,
 .work-visual { cursor: none; }
 #cursor::after {
   content: 'View';
@@ -533,7 +533,7 @@ footer {
   justify-self: end;
   align-self: center;
   font-family: 'Lausanne', Helvetica, sans-serif;
-  font-size: 18px; /* same as Work / About */
+  font-size: 15px; /* same as Work / About */
   font-weight: 300;
   color: #000000;
   opacity: .6;
