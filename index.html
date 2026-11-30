@@ -452,7 +452,7 @@
   <a href="#" class="nav-logo">cheryl_kwan</a>
   <ul class="nav-links">
     <li><a href="#work" class="active">Work</a></li>
-    <li><a href="playground.html">Playground</a></li>
+    <li><a href="playground.html">Play</a></li>
     <li><a href="about.html">About</a></li>
   </ul>
   <span class="nav-time">Hong Kong · <span id="hk-time"></span></span>
@@ -607,6 +607,12 @@
   document.querySelectorAll('a, .work-item, .bio-highlight').forEach(el => {
     el.addEventListener('mouseenter', () => cursor.classList.add('expanded'));
     el.addEventListener('mouseleave', () => cursor.classList.remove('expanded'));
+  });
+
+  // Over a Work thumbnail the cursor becomes a "View project" pill (styles.css)
+  document.querySelectorAll('.work-visual').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('view', 'view--project'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('view', 'view--project'));
   });
 
   // ── Bio typewriter: split each bracketed word into letters and stagger

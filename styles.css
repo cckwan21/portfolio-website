@@ -192,6 +192,41 @@ a, button, input, select, textarea, label, [role="button"] {
   opacity: .4;
 }
 
+/* ── "VIEW" CURSOR over project thumbnails (homepage Work + Play) ──
+   The dot cursor stretches into a slim black pill labelled View.
+   Pages add .view to #cursor while the pointer is over a thumbnail. */
+.cue-thumb,
+.work-visual { cursor: none; }
+#cursor::after {
+  content: 'View';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Lausanne', Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #FFFFFF;
+  opacity: 0;
+  transition: opacity .2s;
+}
+#cursor.view {
+  width: 56px;
+  height: 22px;
+  border-radius: 999px;
+  background: #000000;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+#cursor.view::after {
+  opacity: 1;
+  transition-delay: .08s;
+}
+/* Homepage Work thumbnails say "View project" */
+#cursor.view.view--project { width: 88px; }
+#cursor.view--project::after { content: 'View project'; }
+
 /* ── NAV ── */
 nav {
   view-transition-name: site-nav;
