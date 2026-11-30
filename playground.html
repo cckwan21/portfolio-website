@@ -161,16 +161,10 @@
   /* ── Grid (fewer than 5) ── */
   .cue-stage:not(.is-deck) {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 48px 32px;
-  }
-
-  /* 1, 2 or 4 projects: two across, so tiles are bigger and rows stay even
-     (4 becomes a 2 × 2). 3 projects keep the Figma's three across. */
-  .cue-stage:not(.is-deck)[data-count="1"],
-  .cue-stage:not(.is-deck)[data-count="2"],
-  .cue-stage:not(.is-deck)[data-count="4"] {
+    /* Always two across, so a new project adds a row instead of shrinking
+       every tile. */
     grid-template-columns: repeat(2, 1fr);
+    gap: 64px 32px;
   }
 
   .cue-stage:not(.is-deck) .cue-item {
@@ -503,6 +497,19 @@
         <div class="cue-thumb"><video src="images/recipe-saver.mp4" poster="images/recipe-saver-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Recipe Saver on a phone: an Instagram recipe reel is shared to Save To Recipe, then appears in the app with its ingredients and steps"></video></div>
         <div class="cue-desc">
           <p>A web app that turns recipes I save from Instagram, Pinterest and YouTube into proper ingredient lists and steps.</p>
+          <div class="cue-tags">
+            <span class="cue-tag">2026</span>
+            <span class="cue-tag">In progress</span>
+          </div>
+        </div>
+      </li>
+      <li class="cue-item">
+        <div class="cue-card" style="--card-bg: #9DB7CF; --tilt: 2deg;">
+          <h2 class="cue-title">One Roll</h2>
+        </div>
+        <div class="cue-thumb"><video src="images/one-roll.mp4" poster="images/one-roll-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="One Roll on a phone: scrolling pulls a strip of film out of a canister, each frame a travel photo with its place and a caption"></video></div>
+        <div class="cue-desc">
+          <p>A fun way to show off photos from my travels, frame by frame on a roll of film.</p>
           <div class="cue-tags">
             <span class="cue-tag">2026</span>
             <span class="cue-tag">In progress</span>
