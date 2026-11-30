@@ -171,60 +171,84 @@ a, button, input, select, textarea, label, [role="button"] {
   cursor: none;
 }
 
-/* ── CURSOR ── */
+/* ── CURSOR ──
+   A black arrow (drawn by ::before) follows the pointer everywhere, links
+   included. Over links (pages toggle .expanded) the arrow grows a little;
+   over project thumbnails it gains a name-tag label instead (see the VIEW
+   CURSOR block below). */
 #cursor {
   position: fixed;
-  width: 8px;
-  height: 8px;
-  background: var(--color-highlight);
+  width: 0;
+  height: 0;
+  background: transparent;
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
-  transform: translate(-50%, -50%);
   transition: width .25s cubic-bezier(.16,1,.3,1),
               height .25s cubic-bezier(.16,1,.3,1),
               opacity .25s;
-  mix-blend-mode: difference;
-}
-#cursor.expanded {
-  width: 32px;
-  height: 32px;
-  opacity: .4;
 }
 
 /* ── "VIEW" CURSOR over project thumbnails (homepage Work + Play) ──
-   The dot cursor stretches into a slim black pill labelled View.
+   Like a multiplayer cursor: the arrow gets a name-tag label (View or View
+   project) hanging off its lower right.
    Pages add .view to #cursor while the pointer is over a thumbnail. */
 a.cue-thumb,
 .work-visual { cursor: none; }
+#cursor::before,
+#cursor::after {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+#cursor::before {
+  opacity: 1;
+  transform-origin: top left;   /* grow from the tip so it stays on the pointer */
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1);   /* slight spring */
+}
+/* Clickable links (no tag): the arrow grows and tilts upright, as if leaning
+   in to press */
+#cursor.expanded:not(.view)::before { transform: rotate(16deg) scale(1.45); }
+#cursor::before {
+  content: '';
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2 L16 7.6 L9.6 9.6 L7.6 16 Z' fill='%23000000' stroke='%23FFFFFF' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
 #cursor::after {
   content: 'View';
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  left: 13px;
+  top: 15px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   font-family: 'Lausanne', Helvetica, sans-serif;
   font-size: 12px;
   font-weight: 400;
+  line-height: 1.2;
   color: #FFFFFF;
-  opacity: 0;
-  transition: opacity .2s;
+  white-space: nowrap;
+  transform: scale(.85);
+  transform-origin: top left;
+  transition: opacity .18s, transform .25s cubic-bezier(.16,1,.3,1);
 }
 #cursor.view {
-  width: 56px;
-  height: 22px;
-  border-radius: 999px;
-  background: #000000;
+  width: 0;
+  height: 0;
+  background: transparent;
   opacity: 1;
   mix-blend-mode: normal;
+  transform: none;          /* arrow tip sits exactly on the pointer */
 }
+#cursor.view::before { opacity: 1; }
 #cursor.view::after {
   opacity: 1;
-  transition-delay: .08s;
+  transform: scale(1);
 }
 /* Homepage Work thumbnails say "View project" */
-#cursor.view.view--project { width: 88px; }
 #cursor.view--project::after { content: 'View project'; }
 
 /* ── NAV ── */
