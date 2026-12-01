@@ -124,22 +124,11 @@
     font-family: 'Ghost', sans-serif;
     font-size: clamp(20px, 2vw, 24px);
     font-weight: 300;
+    line-height: 1.3;
     color: #000000;
-    margin-bottom: 8px;
-    opacity: 0;
-    animation: fadeUp 1s .1s forwards;
-  }
-
-  .playground-intro {
-    max-width: 640px;
-    font-family: 'Lausanne', Helvetica, sans-serif;
-    font-weight: 300;
-    font-size: 15px;
-    line-height: 1.4;
-    color: rgba(0, 0, 0, 0.6);
     margin-bottom: 72px;
     opacity: 0;
-    animation: fadeUp 1s .2s forwards;
+    animation: fadeUp 1s .1s forwards;
   }
 
   /* ── PROJECT LIST ──
@@ -425,7 +414,7 @@
     .nav-links { gap: 20px; }
     .nav-links a { font-size: 16px; }
     .playground { padding: 90px 0 80px; }
-    .playground-intro { font-size: 15px; margin-bottom: 40px; }
+    .playground-heading { margin-bottom: 40px; }
   }
 
   /* ── FOOTER — minimal, matching case study pages / homepage ── */
@@ -473,8 +462,7 @@
 <!-- ── PLAYGROUND ── -->
 <section class="playground" id="playground">
   <div class="container">
-    <h1 class="playground-heading">Play</h1>
-    <p class="playground-intro">Things I build when an idea won’t leave me alone</p>
+    <h1 class="playground-heading">Things I build when an idea won’t leave me alone</h1>
     <ul class="cue-stage">
       <li class="cue-item is-active">
         <a href="https://cat-a-day.vercel.app/" target="_blank" rel="noopener" class="cue-card" style="--card-bg: #F39208; --tilt: 0deg;" aria-label="A Cat a Day, opens the live site in a new tab" data-goatcounter-click="side-cat-a-day" data-goatcounter-title="Cat a Day click">
